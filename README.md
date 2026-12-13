@@ -67,7 +67,7 @@ the RE900XD up as a wired access point.
 | VLAN-aware bridge | Working |
 | Web interface (LuCI) | Built in |
 | LEDs, Reset and WPS buttons | Supported (from the RE6000XD port) |
-| Upgrading OpenWrt in place (sysupgrade) | Support included. It will be confirmed with the next OpenWrt release |
+| Upgrading OpenWrt in place (sysupgrade), settings kept | Working |
 
 ## Install (short version)
 

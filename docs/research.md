@@ -347,6 +347,21 @@ script links to the `tp_data` calibration.
   packages, about 1 MB). The published image has LuCI built in, with the same
   packages.
 
+**In-place upgrade (sysupgrade), 2026-12-14.** The LuCI build's
+`sysupgrade.bin` was applied from the running system with settings kept:
+
+- **Volumes:** OpenWrt's standard NAND upgrade removed and recreated `kernel`,
+  `rootfs` and `rootfs_data` in the running slot (`ubi0`). `uboot` (volume 0)
+  and `tp_boot_idx` were left alone.
+- **Kernel volume type:** OpenWrt recreates the kernel volume as **dynamic**,
+  while TP-Link and the web image use static. The main bootloader loaded it
+  normally, so it accepts both volume types.
+- **After the upgrade:** all settings were kept (network, VLANs, Wi-Fi, root
+  password, SSH keys), and clients reconnected within a minute.
+- **Built-in LuCI and environment config:** LuCI ran from the image, and
+  `31_re900xd_ubootenv` created `/etc/fw_env.config` on first boot, so
+  `fw_printenv` works without extra options.
+
 ## 9. OpenWrt profile changes
 
 All changes are in [`openwrt-overlay/`](../openwrt-overlay/), with paths
@@ -371,7 +386,7 @@ relative to the OpenWrt v25.12.6 source tree:
   stock. Present in the published image, but added after the tested build.
 - **`lib/upgrade/platform.sh`:** a `sysupgrade` from OpenWrt writes to the slot
   currently running (`ubi.mtd=` in `/proc/cmdline`), so `tp_boot_idx` stays
-  correct. To be confirmed with the next OpenWrt release.
+  correct. Confirmed on hardware (section 8).
 
 The published image is built with LuCI selected
 ([`config/re900xd.diffconfig`](../config/re900xd.diffconfig)), and all
@@ -411,8 +426,6 @@ anyone who has the file. See [backup-format.md](backup-format.md).
   U-Boot source can be requested from `GPL@tp-link.com`.
 - **Port mapping.** Which physical jack is `lan1`, `lan2` and `eth1`. The
   upstream port maps switch port 1 to `lan2` and port 2 to `lan1`.
-- **In-place upgrade (sysupgrade).** The support is included. It will be confirmed
-  with the next OpenWrt release.
 - **Newer stock firmware.** TP-Link has published `1.0.12` for some regions.
   Its updater has not been examined.
 

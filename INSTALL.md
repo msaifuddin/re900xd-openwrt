@@ -26,6 +26,7 @@ is not covered here and has not been tested.
 10. [Optional: guest network on a VLAN](#10-optional-guest-network-on-a-vlan)
 11. [Going back to TP-Link firmware](#going-back-to-tp-link-firmware)
 12. [Troubleshooting](#troubleshooting)
+13. [Updating OpenWrt later](#updating-openwrt-later)
 
 ## 1. Check your device
 
@@ -261,6 +262,11 @@ echo '/dev/mtd1 0x0 0x20000 0x20000' > /etc/fw_env.config
 | Software page can't install a kernel module (`kmod-*`) | Expected. This is a custom build, so kernel modules from the official OpenWrt repositories do not match its kernel. Ordinary packages install normally. |
 | Want to start OpenWrt settings over | **System > Backup / Flash Firmware > Perform reset**. You will need the cable connection from step 5 again. |
 
-Do not flash other OpenWrt images (RE6000XD images, or official files for
-other devices) from LuCI. Updates for this device will be published in this
-repository's Releases.
+## Updating OpenWrt later
+
+When a newer release here includes a `...-sysupgrade.bin` file, go to
+**System > Backup / Flash Firmware**. Under **Flash new firmware image**, choose
+that file, keep **Keep settings** ticked, and click **Flash image**. Your
+settings stay. Wi-Fi is down for about 3–5 minutes while it upgrades.
+
+Do not flash other OpenWrt images (RE6000XD images, or files for other devices).
