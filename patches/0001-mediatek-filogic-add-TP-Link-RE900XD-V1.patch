@@ -1,0 +1,210 @@
+From 7c38f691ee59dd56f7ae67f5b5efb90c8b3d485c Mon Sep 17 00:00:00 2001
+From: msaifuddin <1064775+msaifuddin@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 02:09:05 +1100
+Subject: [PATCH] mediatek: filogic: add TP-Link RE900XD V1
+
+The RE900XD V1 is the same hardware as the RE6000XD V1. The profile
+includes the RE6000XD device tree, sets its own compatible and model,
+makes ubi1 writable and reuses the RE6000XD board scripts.
+
+sysupgrade writes the UBI slot that is currently running (ubi.mtd= on
+the kernel command line), so a unit installed through the stock web
+upgrade into ubi1 keeps booting the upgraded slot. A uci-defaults script
+creates /etc/fw_env.config for the u-boot-env partition.
+---
+ .../mediatek/dts/mt7986b-tplink-re900xd.dts      | 16 ++++++++++++++++
+ .../filogic/base-files/etc/board.d/01_leds       |  3 ++-
+ .../filogic/base-files/etc/board.d/02_network    |  6 ++++--
+ .../etc/hotplug.d/firmware/11-mt76-caldata       |  3 ++-
+ .../etc/hotplug.d/ieee80211/11_fix_wifi_mac      |  3 ++-
+ .../etc/uci-defaults/31_re900xd_ubootenv         | 13 +++++++++++++
+ .../base-files/lib/preinit/09_mount_cfg_part     |  3 ++-
+ .../base-files/lib/preinit/10_fix_eth_mac.sh     |  3 ++-
+ .../filogic/base-files/lib/upgrade/platform.sh   |  7 +++++++
+ target/linux/mediatek/image/filogic.mk           | 15 +++++++++++++++
+ 10 files changed, 65 insertions(+), 7 deletions(-)
+ create mode 100644 target/linux/mediatek/dts/mt7986b-tplink-re900xd.dts
+ create mode 100644 target/linux/mediatek/filogic/base-files/etc/uci-defaults/31_re900xd_ubootenv
+
+diff --git a/target/linux/mediatek/dts/mt7986b-tplink-re900xd.dts b/target/linux/mediatek/dts/mt7986b-tplink-re900xd.dts
+new file mode 100644
+index 0000000..a44b81e
+--- /dev/null
++++ b/target/linux/mediatek/dts/mt7986b-tplink-re900xd.dts
+@@ -0,0 +1,16 @@
++// SPDX-License-Identifier: (GPL-2.0 OR MIT)
++
++#include "mt7986b-tplink-re6000xd.dts"
++
++/ {
++	compatible = "tplink,re900xd", "mediatek,mt7986b";
++	model = "TP-Link RE900XD";
++};
++
++&spi_nand_flash {
++	partitions {
++		partition@3500000 {
++			/delete-property/ read-only;
++		};
++	};
++};
+diff --git a/target/linux/mediatek/filogic/base-files/etc/board.d/01_leds b/target/linux/mediatek/filogic/base-files/etc/board.d/01_leds
+index f5c63da..dbcc12e 100644
+--- a/target/linux/mediatek/filogic/base-files/etc/board.d/01_leds
++++ b/target/linux/mediatek/filogic/base-files/etc/board.d/01_leds
+@@ -326,7 +326,8 @@ tplink,fr365-v1)
+ 	ucidef_set_led_netdev "port1-green-act" "port-1" "green:sfp" "port1" "link tx rx"
+ 	ucidef_set_led_netdev "wlan" "wlan" "green:wlan" "phy1-ap0"
+ 	;;
+-tplink,re6000xd)
++tplink,re6000xd|\
++tplink,re900xd)
+ 	ucidef_set_led_netdev "lan-1" "lan-1" "blue:lan-0" "lan1" "link tx rx"
+ 	ucidef_set_led_netdev "lan-2" "lan-2" "blue:lan-1" "lan2" "link tx rx"
+ 	ucidef_set_led_netdev "eth1" "lan-3" "blue:lan-2" "eth1" "link tx rx"
+diff --git a/target/linux/mediatek/filogic/base-files/etc/board.d/02_network b/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
+index b60e306..4138494 100644
+--- a/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
++++ b/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
+@@ -219,7 +219,8 @@ mediatek_setup_interfaces()
+ 	tplink,be450)
+ 		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3 eth2" eth1
+ 		;;
+-	tplink,re6000xd)
++	tplink,re6000xd|\
++	tplink,re900xd)
+ 		ucidef_set_interface_lan "lan1 lan2 eth1"
+ 		;;
+ 	xiaomi,mi-router-ax3000t|\
+@@ -319,7 +320,8 @@ mediatek_setup_macs()
+ 	mercusys,mr90x-v1|\
+ 	tplink,archer-ax80-v1|\
+ 	tplink,archer-ax80-v1-eu|\
+-	tplink,re6000xd)
++	tplink,re6000xd|\
++	tplink,re900xd)
+ 		label_mac=$(get_mac_binary "/tmp/tp_data/default-mac" 0)
+ 		lan_mac=$label_mac
+ 		;;
+diff --git a/target/linux/mediatek/filogic/base-files/etc/hotplug.d/firmware/11-mt76-caldata b/target/linux/mediatek/filogic/base-files/etc/hotplug.d/firmware/11-mt76-caldata
+index 90125db..ef1306b 100644
+--- a/target/linux/mediatek/filogic/base-files/etc/hotplug.d/firmware/11-mt76-caldata
++++ b/target/linux/mediatek/filogic/base-files/etc/hotplug.d/firmware/11-mt76-caldata
+@@ -26,7 +26,8 @@ case "$FIRMWARE" in
+ 	case "$board" in
+ 	mercusys,mr90x-v1|\
+ 	tplink,archer-ax80-v1-eu|\
+-	tplink,re6000xd)
++	tplink,re6000xd|\
++	tplink,re900xd)
+ 		ln -sf /tmp/tp_data/MT7986_EEPROM.bin \
+ 			/lib/firmware/$FIRMWARE
+ 		;;
+diff --git a/target/linux/mediatek/filogic/base-files/etc/hotplug.d/ieee80211/11_fix_wifi_mac b/target/linux/mediatek/filogic/base-files/etc/hotplug.d/ieee80211/11_fix_wifi_mac
+index 730d674..c2d501c 100644
+--- a/target/linux/mediatek/filogic/base-files/etc/hotplug.d/ieee80211/11_fix_wifi_mac
++++ b/target/linux/mediatek/filogic/base-files/etc/hotplug.d/ieee80211/11_fix_wifi_mac
+@@ -217,7 +217,8 @@ case "$board" in
+ 	tplink,archer-ax80-v1|\
+ 	tplink,archer-ax80-v1-eu|\
+ 	tplink,be450|\
+-	tplink,re6000xd)
++	tplink,re6000xd|\
++	tplink,re900xd)
+ 		addr=$(get_mac_binary "/tmp/tp_data/default-mac" 0)
+ 		[ "$PHYNBR" = "0" ] && echo "$addr" > /sys${DEVPATH}/macaddress
+ 		[ "$PHYNBR" = "1" ] && macaddr_add $addr -1 > /sys${DEVPATH}/macaddress
+diff --git a/target/linux/mediatek/filogic/base-files/etc/uci-defaults/31_re900xd_ubootenv b/target/linux/mediatek/filogic/base-files/etc/uci-defaults/31_re900xd_ubootenv
+new file mode 100644
+index 0000000..7488a57
+--- /dev/null
++++ b/target/linux/mediatek/filogic/base-files/etc/uci-defaults/31_re900xd_ubootenv
+@@ -0,0 +1,13 @@
++#!/bin/sh
++
++. /lib/functions.sh
++. /lib/uboot-envtools.sh
++
++[ "$(board_name)" = "tplink,re900xd" ] || exit 0
++
++ubootenv_add_mtd "u-boot-env" "0x0" "0x20000" "0x20000" "1"
++
++config_load ubootenv
++config_foreach ubootenv_add_app_config
++
++exit 0
+diff --git a/target/linux/mediatek/filogic/base-files/lib/preinit/09_mount_cfg_part b/target/linux/mediatek/filogic/base-files/lib/preinit/09_mount_cfg_part
+index acb8e6b..75f08ac 100644
+--- a/target/linux/mediatek/filogic/base-files/lib/preinit/09_mount_cfg_part
++++ b/target/linux/mediatek/filogic/base-files/lib/preinit/09_mount_cfg_part
+@@ -19,7 +19,8 @@ preinit_mount_cfg_part() {
+ 	tplink,archer-ax80-v1|\
+ 	tplink,archer-ax80-v1-eu|\
+ 	tplink,be450|\
+-	tplink,re6000xd)
++	tplink,re6000xd|\
++	tplink,re900xd)
+ 		mount_ubi_part "tp_data" "tp_data"
+ 		;;
+ 	tplink,eap683-lr|\
+diff --git a/target/linux/mediatek/filogic/base-files/lib/preinit/10_fix_eth_mac.sh b/target/linux/mediatek/filogic/base-files/lib/preinit/10_fix_eth_mac.sh
+index 0d4c165..e9c7d17 100644
+--- a/target/linux/mediatek/filogic/base-files/lib/preinit/10_fix_eth_mac.sh
++++ b/target/linux/mediatek/filogic/base-files/lib/preinit/10_fix_eth_mac.sh
+@@ -41,7 +41,8 @@ preinit_set_mac_address() {
+ 	mercusys,mr90x-v1|\
+ 	tplink,archer-ax80-v1|\
+ 	tplink,archer-ax80-v1-eu|\
+-	tplink,re6000xd)
++	tplink,re6000xd|\
++	tplink,re900xd)
+ 		addr=$(get_mac_binary "/tmp/tp_data/default-mac" 0)
+ 		ip link set dev eth1 address "$(macaddr_add $addr 1)"
+ 		;;
+diff --git a/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh b/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh
+index f7cbd40..f260cfd 100644
+--- a/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh
++++ b/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh
+@@ -281,6 +281,13 @@ platform_do_upgrade() {
+ 		CI_UBIPART="ubi0"
+ 		nand_do_upgrade "$1"
+ 		;;
++	tplink,re900xd)
++		case "$(cat /proc/cmdline)" in
++			*mtd=ubi1*) CI_UBIPART="ubi1" ;;
++			*) CI_UBIPART="ubi0" ;;
++		esac
++		nand_do_upgrade "$1"
++		;;
+ 	netgear,eax17)
+ 		echo "UPGRADING SECOND SLOT"
+ 		CI_KERNPART="kernel2"
+diff --git a/target/linux/mediatek/image/filogic.mk b/target/linux/mediatek/image/filogic.mk
+index 1696036..a02c0b5 100644
+--- a/target/linux/mediatek/image/filogic.mk
++++ b/target/linux/mediatek/image/filogic.mk
+@@ -3257,6 +3257,21 @@ define Device/tplink_re6000xd
+ endef
+ TARGET_DEVICES += tplink_re6000xd
+ 
++define Device/tplink_re900xd
++  DEVICE_VENDOR := TP-Link
++  DEVICE_MODEL := RE900XD
++  DEVICE_VARIANT := v1
++  DEVICE_DTS := mt7986b-tplink-re900xd
++  DEVICE_DTS_DIR := ../dts
++  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7986-firmware mt7986-wo-firmware
++  UBINIZE_OPTS := -E 5
++  BLOCKSIZE := 128k
++  PAGESIZE := 2048
++  IMAGE_SIZE := 51200k
++  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
++endef
++TARGET_DEVICES += tplink_re900xd
++
+ define Device/tplink_f65-v1
+   DEVICE_VENDOR := TP-Link
+   DEVICE_MODEL := F65
+-- 
+2.54.0 (Apple Git-157)
+

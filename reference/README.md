@@ -1,7 +1,7 @@
 # Upstream reference files
 
 These are unmodified copies of OpenWrt source files, kept for comparison with
-[`openwrt-overlay/`](../openwrt-overlay/). They are licensed under OpenWrt's
+[the RE900XD patch](../patches/). They are licensed under OpenWrt's
 licenses (mainly GPL-2.0).
 
 | File | Source |

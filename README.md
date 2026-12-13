@@ -120,7 +120,8 @@ The full analysis is in [docs/research.md](docs/research.md):
 | [docs/building.md](docs/building.md) | How to rebuild the firmware and the upload image |
 | [docs/backup-format.md](docs/backup-format.md) | Stock `config.bin` settings-backup format and its security weakness |
 | [docs/vendor-comparison.md](docs/vendor-comparison.md) | RE900XD vs RE6000XD firmware comparison |
-| [openwrt-overlay/](openwrt-overlay/) | The OpenWrt source changes for the `tplink_re900xd` profile |
+| [patches/](patches/) | The OpenWrt source change that adds the `tplink_re900xd` profile |
+| [.github/workflows/build.yml](.github/workflows/build.yml) | Automated build of new OpenWrt releases |
 | [config/re900xd.diffconfig](config/re900xd.diffconfig) | OpenWrt build configuration (LuCI included) |
 | [scripts/](scripts/) | Image builders and analysis tools (Python 3, no dependencies) |
 | [reference/](reference/) | Unmodified upstream OpenWrt files used for comparison |
@@ -157,7 +158,7 @@ The full analysis is in [docs/research.md](docs/research.md):
 ## License
 
 The scripts and documentation in this repository are under the license in
-[LICENSE](LICENSE). Files in `openwrt-overlay/` and `reference/` are, or are
+[LICENSE](LICENSE). Files in `patches/` and `reference/` are, or are
 derived from, OpenWrt sources and stay under OpenWrt's licenses (mainly
 GPL-2.0). The firmware image contains OpenWrt (GPL-2.0 and others) and
 TP-Link's bootloader binary.

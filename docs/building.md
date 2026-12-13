@@ -31,8 +31,8 @@ git clone https://git.openwrt.org/openwrt/openwrt.git
 cd openwrt
 git checkout v25.12.6
 
-# Apply the RE900XD changes. These are complete files for v25.12.6.
-cp -R /path/to/this/repo/openwrt-overlay/. .
+# Apply the RE900XD patch
+git apply /path/to/this/repo/patches/*.patch
 
 ./scripts/feeds update -a
 ./scripts/feeds install -a
@@ -85,6 +85,25 @@ The script:
 The same inputs always give the same output file. An OpenWrt build on a
 different host may not be bit-identical, so your SHA-256 can differ from the
 release.
+
+## Automated builds
+
+[`.github/workflows/build.yml`](../.github/workflows/build.yml) runs on
+GitHub Actions every Monday. When OpenWrt has published a new 25.12.x release
+and this repository has no release for it yet, it:
+
+1. clones that OpenWrt tag and applies the patch (`git apply` fails, and so
+   does the run, if upstream changed the files the patch touches);
+2. builds with `config/re900xd.diffconfig`;
+3. downloads the official RE900XD firmware, checks its SHA-256 and builds the
+   web-upload image;
+4. checks the container, and checks that `uboot` (volume 0) matches TP-Link's;
+5. publishes the web-upload image, the sysupgrade image and `SHA256SUMS` as a
+   **pre-release**.
+
+A pre-release becomes a normal release after it has run on hardware. A build
+can also be started by hand from the **Actions** tab (**Run workflow**), with
+an optional version.
 
 ## Checking an image
 

@@ -364,8 +364,8 @@ script links to the `tp_data` calibration.
 
 ## 9. OpenWrt profile changes
 
-All changes are in [`openwrt-overlay/`](../openwrt-overlay/), with paths
-relative to the OpenWrt v25.12.6 source tree:
+All changes are in one patch, [`patches/0001-mediatek-filogic-add-TP-Link-RE900XD-V1.patch`](../patches/0001-mediatek-filogic-add-TP-Link-RE900XD-V1.patch),
+which applies to OpenWrt 25.12:
 
 - **Device tree:** `dts/mt7986b-tplink-re900xd.dts` includes the upstream
   RE6000XD device tree. It sets `compatible = "tplink,re900xd"` and the model

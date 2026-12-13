@@ -266,7 +266,9 @@ echo '/dev/mtd1 0x0 0x20000 0x20000' > /etc/fw_env.config
 
 When a newer release here includes a `...-sysupgrade.bin` file, go to
 **System > Backup / Flash Firmware**. Under **Flash new firmware image**, choose
-that file, keep **Keep settings** ticked, and click **Flash image**. Your
+that file, keep **Keep settings** ticked, and click **Flash image**.
+Releases marked **Pre-release** are automatic builds that have not been run on
+hardware yet. Your
 settings stay. Wi-Fi is down for about 3–5 minutes while it upgrades.
 
 Do not flash other OpenWrt images (RE6000XD images, or files for other devices).
