@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Small GNU getopt-compatible front end for the OpenWrt macOS build."""
+
+import getopt
+import shlex
+import sys
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    if args == ["-T"]:
+        # util-linux getopt's compatibility probe intentionally exits 4.
+        return 4
+    if args == ["--version"]:
+        print("getopt from util-linux 2.41 (OpenWrt build adapter)")
+        return 0
+
+    short = ""
+    posix_mode = False
+    long_opts: list[str] = []
+    index = 0
+    while index < len(args):
+        arg = args[index]
+        if arg in ("-o", "--options") and index + 1 < len(args):
+            short = args[index + 1]
+            index += 2
+        elif arg.startswith("--options="):
+            short = arg.split("=", 1)[1]
+            index += 1
+        elif arg in ("-l", "--longoptions", "--long") and index + 1 < len(args):
+            long_opts.extend(x for x in args[index + 1].split(",") if x)
+            index += 2
+        elif arg.startswith("--longoptions=") or arg.startswith("--long="):
+            long_opts.extend(x for x in arg.split("=", 1)[1].split(",") if x)
+            index += 1
+        elif arg == "--":
+            index += 1
+            break
+        elif arg in ("-n", "--name") and index + 1 < len(args):
+            index += 2
+        elif arg in ("-q", "--quiet", "-Q", "--quiet-output", "-s", "--shell"):
+            index += 2 if arg in ("-s", "--shell") and index + 1 < len(args) else 1
+        else:
+            break
+
+    # GNU getopt also accepts the optstring as the first non-option argument,
+    # which is the form used by fakeroot's generated launcher.
+    if not short and index < len(args) and not args[index].startswith("--"):
+        posix_mode = args[index].startswith("+")
+        short = args[index].lstrip("+-")
+        index += 1
+
+    try:
+        parser = getopt.getopt if posix_mode else getopt.gnu_getopt
+        opts, rest = parser(args[index:], short, long_opts)
+    except getopt.GetoptError as exc:
+        print(f"getopt: {exc}", file=sys.stderr)
+        return 1
+
+    rendered: list[str] = []
+    for option, value in opts:
+        rendered.append(shlex.quote(option))
+        if value:
+            rendered.append(shlex.quote(value))
+    rendered.append("--")
+    rendered.extend(shlex.quote(value) for value in rest)
+    print(" ".join(rendered))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

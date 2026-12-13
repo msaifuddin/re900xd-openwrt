@@ -1,0 +1,38 @@
+#!/bin/sh
+# OpenWrt uses curl when it is present; this adapter satisfies the GNU wget
+# host check and covers the download flags used by scripts/download.pl.
+if [ "$1" = "--version" ]; then
+    echo "GNU Wget 1.25.0 (curl compatibility adapter)"
+    exit 0
+fi
+
+output="-"
+url=""
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        -O|--output-document)
+            output="$2"
+            shift 2
+            ;;
+        --output-document=*)
+            output="${1#*=}"
+            shift
+            ;;
+        --tries=*|--timeout=*|--no-check-certificate|-q|--quiet)
+            shift
+            ;;
+        --)
+            shift
+            ;;
+        http://*|https://*)
+            url="$1"
+            shift
+            ;;
+        *)
+            shift
+            ;;
+    esac
+done
+
+[ -n "$url" ] || exit 2
+exec /usr/bin/curl --fail --location --retry 3 --output "$output" "$url"
