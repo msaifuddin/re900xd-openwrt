@@ -154,10 +154,6 @@ The full analysis is in [docs/research.md](docs/research.md):
 - **TP-Link**: the second-stage bootloader included in the image is TP-Link's
   binary, taken unmodified from the official RE900XD firmware.
 
-Research, reverse-engineering analysis and the initial code were done with
-OpenAI Codex (Daybreak Blue). Claude Opus continued the work: the final image
-builder, the hardware testing, and this documentation.
-
 ## License
 
 The scripts and documentation in this repository are under the license in
