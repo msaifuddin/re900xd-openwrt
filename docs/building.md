@@ -89,8 +89,9 @@ release.
 ## Automated builds
 
 [`.github/workflows/build.yml`](../.github/workflows/build.yml) runs on
-GitHub Actions every Monday. When OpenWrt has published a new 25.12.x release
-and this repository has no release for it yet, it:
+GitHub Actions every Monday. When OpenWrt's newest stable release (25.12.x or
+a later major version; release candidates are skipped) has no release in this
+repository yet, it:
 
 1. clones that OpenWrt tag and applies the patch (`git apply` fails, and so
    does the run, if upstream changed the files the patch touches);
@@ -101,7 +102,9 @@ and this repository has no release for it yet, it:
 5. publishes the web-upload image, the sysupgrade image and `SHA256SUMS` as a
    **pre-release**.
 
-A pre-release becomes a normal release after it has run on hardware. A build
+A new major version changes more than a point release (kernel, defaults), so
+its pre-release deserves a closer test. A pre-release becomes a normal release
+after it has run on hardware. A build
 can also be started by hand from the **Actions** tab (**Run workflow**), with
 an optional version.
 

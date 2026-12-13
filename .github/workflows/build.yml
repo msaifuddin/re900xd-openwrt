@@ -1,7 +1,8 @@
 name: Build release
 
-# Weekly: if a new OpenWrt release in the tracked series exists and this
-# repository has no release for it yet, build it and publish a pre-release.
+# Weekly: if OpenWrt's newest stable release (any series, e.g. 25.12.x or a
+# later major version) has no release here yet, build it and publish a
+# pre-release.
 # Manual: "Run workflow" builds the version given (or the latest).
 
 on:
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "OpenWrt tag to build, e.g. v25.12.7 (empty = latest in series)"
+        description: "OpenWrt tag to build, e.g. v25.12.7 (empty = newest stable release)"
         required: false
         default: ""
       force:
@@ -30,7 +31,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  OPENWRT_SERIES: "25.12"
   OPENWRT_REPO: https://github.com/openwrt/openwrt.git
   STOCK_URL: https://static.tp-link.com/upload/firmware/2025/202506/20250620/RE900XD_v1_1.0.11_Build_20241230_rel.78718.zip
   STOCK_SHA256: d748199d4c700a7374b8119feb7b880fea0859a4a3cf1a81b6bffa20042e8344
@@ -55,7 +55,8 @@ jobs:
           if [ -n "${INPUT_VERSION:-}" ]; then
             version="$INPUT_VERSION"
           else
-            version=$(git ls-remote --tags --refs "$OPENWRT_REPO" "v${OPENWRT_SERIES}.*" \
+            # Stable tags only (vYY.MM.N); release candidates are skipped.
+            version=$(git ls-remote --tags --refs "$OPENWRT_REPO" 'v*' \
               | sed 's#.*refs/tags/##' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n1)
           fi
           [ -n "$version" ] || { echo "no OpenWrt release found"; exit 1; }
