@@ -40,8 +40,18 @@ is not covered here and has not been tested.
 
 ## 2. Download and verify the file
 
-Download **`openwrt-25.12.6-tplink_re900xd-luci-web-install.bin`** and
-`SHA256SUMS` from the [Releases](https://github.com/msaifuddin/re900xd-openwrt/releases) page.
+Open the [latest release](https://github.com/msaifuddin/re900xd-openwrt/releases/latest).
+It is the newest release that is not marked **Pre-release**. Download:
+
+- **`openwrt-<version>-tplink_re900xd-luci-web-install.bin`**, where
+  `<version>` is the OpenWrt version, for example
+  `openwrt-25.12.6-tplink_re900xd-luci-web-install.bin`;
+- `SHA256SUMS`.
+
+Don't use the `...-sysupgrade.bin` file for a new install. It is only for
+updating a unit that already runs OpenWrt.
+
+In the commands below, replace the file name with the one you downloaded.
 
 Check that the download is intact. The result must match the value in
 `SHA256SUMS`.
@@ -71,7 +81,7 @@ OpenWrt, and your devices will then reconnect by themselves.
 
 1. In the TP-Link page, open **Settings > System Tools > Firmware Upgrade**.
 2. Under the local upgrade section, click **Browse** and choose
-   `openwrt-25.12.6-tplink_re900xd-luci-web-install.bin`.
+   the `...-luci-web-install.bin` file you downloaded.
 3. Click **Upgrade** and confirm.
 4. **When the page shows that it is upgrading**, unplug the network cable
    between the extender and your router or switch, if there is one. **Leave the

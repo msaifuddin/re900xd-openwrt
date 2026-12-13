@@ -1,8 +1,9 @@
 # OpenWrt for the TP-Link RE900XD V1
 
-OpenWrt 25.12.6 for the TP-Link RE900XD V1 (AX6000 Wi-Fi 6 range extender),
-installed through the extender's own TP-Link web page. No serial cable, no
-opening the case, no TFTP.
+OpenWrt for the TP-Link RE900XD V1 (AX6000 Wi-Fi 6 range extender), installed
+through the extender's own TP-Link web page. No serial cable, no opening the
+case, no TFTP. New OpenWrt releases are built automatically and published on
+the [Releases](https://github.com/msaifuddin/re900xd-openwrt/releases) page.
 
 This repository is also a research record. It documents how the stock firmware
 was taken apart (boot chain, A/B firmware slots, upgrade-file format, settings
@@ -30,7 +31,7 @@ original TP-Link firmware stays untouched in the other, so you can switch back.
 
 | | Stock TP-Link firmware | This OpenWrt build |
 |---|---|---|
-| Software base | OpenWrt 12.09 (2012) heavily modified by TP-Link, Linux 5.4 | OpenWrt 25.12.6, Linux 6.12 |
+| Software base | OpenWrt 12.09 (2012) heavily modified by TP-Link, Linux 5.4 | Current OpenWrt release (25.12: Linux 6.12) |
 | Wi-Fi driver | Closed-source MediaTek `mt_wifi` | Open-source `mt76` |
 | VLANs | None | 802.1Q tagging on all Ethernet ports |
 | Wi-Fi networks | One main + one guest per band | Up to 16 per radio, each with its own name, security and VLAN |
@@ -40,7 +41,7 @@ original TP-Link firmware stays untouched in the other, so you can switch back.
 | Extra software | None | OpenWrt packages installable from the web interface |
 | Monitoring | Basic status page | Per-client signal and speed, system log, live traffic graphs |
 | Vendor cloud | TP-Link cloud and remote-upgrade services built in | None |
-| Updates | When TP-Link releases them | Rebuild from this repository with newer OpenWrt releases |
+| Updates | When TP-Link releases them | New OpenWrt releases are built automatically and published here |
 
 What you give up compared with stock: TP-Link OneMesh/EasyMesh pairing with
 TP-Link routers, setup through the TP-Link Tether app, and the one-click
@@ -74,8 +75,9 @@ the RE900XD up as a wired access point.
 The full beginner guide, with every step and what to expect, is in
 **[INSTALL.md](INSTALL.md)**. Read it first.
 
-1. Download `openwrt-25.12.6-tplink_re900xd-luci-web-install.bin` from the
-   [Releases](https://github.com/msaifuddin/re900xd-openwrt/releases) page and check its SHA-256.
+1. Download `openwrt-<version>-tplink_re900xd-luci-web-install.bin` from the
+   latest [release](https://github.com/msaifuddin/re900xd-openwrt/releases/latest)
+   and check its SHA-256.
 2. In the extender's TP-Link page, open **Settings > System Tools > Firmware
    Upgrade**, choose the file, and click **Upgrade**.
 3. Connect a computer to the extender with a network cable and open

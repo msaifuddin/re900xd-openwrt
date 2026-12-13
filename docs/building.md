@@ -13,7 +13,7 @@ There are two steps:
 
 | Input | Version | Notes |
 |---|---|---|
-| OpenWrt | `v25.12.6`, commit `64900e756efa667774214f9c6b17c113222e01f7` (`r33311-981c978eff`) | Feed commits are pinned in that tag's `feeds.conf.default` |
+| OpenWrt | First release: `v25.12.6`, commit `64900e756efa667774214f9c6b17c113222e01f7` (`r33311-981c978eff`) | Feed commits are pinned in that tag's `feeds.conf.default`. Newer stable tags build the same way |
 | Official RE900XD firmware | [`RE900XD_v1_1.0.11_Build_20241230_rel.78718.zip`](https://static.tp-link.com/upload/firmware/2025/202506/20250620/RE900XD_v1_1.0.11_Build_20241230_rel.78718.zip) | SHA-256 `d748199d4c700a7374b8119feb7b880fea0859a4a3cf1a81b6bffa20042e8344`. Source of `seconduboot` |
 | Official RE6000XD firmware (comparison only) | [`RE6000XD_v1_1.0.11_Build_20241230_rel.78713.zip`](https://static.tp-link.com/upload/firmware/2025/202506/20250611/RE6000XD_v1_1.0.11_Build_20241230_rel.78713.zip) | SHA-256 `b838bec49b044b0269b9f8333838f2705596eb1e7f1f6a641097a323f5ecbf48` |
 
@@ -29,7 +29,7 @@ A Linux build host is the easiest. See the OpenWrt
 ```sh
 git clone https://git.openwrt.org/openwrt/openwrt.git
 cd openwrt
-git checkout v25.12.6
+git checkout v25.12.6   # or a newer stable tag
 
 # Apply the RE900XD patch
 git apply /path/to/this/repo/patches/*.patch
@@ -128,7 +128,9 @@ must have SHA-256
 
 ## Release image
 
-| File | SHA-256 |
+Checksums of later releases are listed on each release page.
+
+| File (first release, `v25.12.6-1`) | SHA-256 |
 |---|---|
 | `openwrt-25.12.6-tplink_re900xd-luci-web-install.bin` | `3b41291e50501ce2df9876e0fb890a244c368cd6fcaed220e3417fac298eb993` |
 
