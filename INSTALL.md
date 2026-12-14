@@ -274,11 +274,19 @@ echo '/dev/mtd1 0x0 0x20000 0x20000' > /etc/fw_env.config
 
 ## Updating OpenWrt later
 
-When a newer release here includes a `...-sysupgrade.bin` file, go to
-**System > Backup / Flash Firmware**. Under **Flash new firmware image**, choose
-that file, keep **Keep settings** ticked, and click **Flash image**.
+New OpenWrt versions appear on the
+[Releases](https://github.com/msaifuddin/re900xd-openwrt/releases) page.
 Releases marked **Pre-release** are automatic builds that have not been run on
-hardware yet. Your
-settings stay. Wi-Fi is down for about 3–5 minutes while it upgrades.
+hardware yet.
+
+1. In LuCI, open **System > Backup / Flash Firmware** and click
+   **Generate archive** to save a backup of your settings.
+2. Download the release's `...-sysupgrade.bin` file and check it against
+   `SHA256SUMS`, as in [step 2](#2-download-and-verify-the-file).
+3. On the same LuCI page, under **Flash new firmware image**, choose that file,
+   keep **Keep settings** ticked, and click **Flash image**. Wi-Fi is down for
+   about 3–5 minutes while it upgrades. Your settings stay.
+
+To go back, flash the previous release's `...-sysupgrade.bin` the same way.
 
 Do not flash other OpenWrt images (RE6000XD images, or files for other devices).

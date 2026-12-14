@@ -120,6 +120,7 @@ The full analysis is in [docs/research.md](docs/research.md):
 | [INSTALL.md](INSTALL.md) | Beginner install and setup guide |
 | [docs/research.md](docs/research.md) | Technical research write-up |
 | [docs/building.md](docs/building.md) | How to rebuild the firmware and the upload image |
+| [docs/releasing.md](docs/releasing.md) | How new OpenWrt versions are built, tested and published |
 | [docs/backup-format.md](docs/backup-format.md) | Stock `config.bin` settings-backup format and its security weakness |
 | [docs/vendor-comparison.md](docs/vendor-comparison.md) | RE900XD vs RE6000XD firmware comparison |
 | [patches/](patches/) | The OpenWrt source change that adds the `tplink_re900xd` profile |

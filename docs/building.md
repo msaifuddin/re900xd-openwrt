@@ -102,11 +102,9 @@ repository yet, it:
 5. publishes the web-upload image, the sysupgrade image and `SHA256SUMS` as a
    **pre-release**.
 
-A new major version changes more than a point release (kernel, defaults), so
-its pre-release deserves a closer test. A pre-release becomes a normal release
-after it has run on hardware. A build
-can also be started by hand from the **Actions** tab (**Run workflow**), with
-an optional version.
+A pre-release becomes a normal release after it has run on hardware. Testing,
+promoting, fixing a failed build and starting a build by hand are described in
+[releasing.md](releasing.md).
 
 ## Checking an image
 
